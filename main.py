@@ -45,6 +45,10 @@ def main():
                     % (len(line), MAX_CHARS))
     if "\n" in line or "\r" in line:
         return fail("entry line must be a single line")
+    if line != line.strip():
+        return fail("entry line has leading or trailing whitespace")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in line):
+        return fail("entry line contains control characters")
 
     os.makedirs("/output", exist_ok=True)
 
